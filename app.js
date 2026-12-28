@@ -22,20 +22,52 @@
   window.BM = { compartir: function (id) { compartir(C.PRODUCTOS.filter(function (p) { return p.id === id; })[0]); } };
 
   function fichaHTML(p, enlace) {
-    var foto = '<img src="' + BASE + p.imagen + '" alt="' + esc(p.nombre) + '" loading="lazy" width="960" height="1200">';
+    var foto = '<img src="' + (/^https?:\/\//.test(p.imagen) ? '' : BASE) + p.imagen + '" alt="' + esc(p.nombre) + '" loading="lazy" width="960" height="1200">';
     return '<article class="ficha"><div class="foto">' + (enlace ? '<a href="' + BASE + 'p/' + p.id + '/">' + foto + '</a>' : foto) + '</div>' +
       '<div class="info"><h3>' + esc(p.nombre) + '</h3><div class="precio">' + pesos(p.precio) + '</div><p class="desc">' + esc(p.descripcion) + '</p>' +
       '<div class="fila-btn"><a class="btn btn-wa" href="' + waPedido(p) + '" target="_blank" rel="noopener">' + ICO_WA + 'Pedir</a>' +
       '<button class="btn btn-borde" type="button" onclick="BM.compartir(\'' + p.id + '\')">' + ICO_SH + 'Compartir</button></div>' +
-      (enlace ? '<a class="volver" href="' + BASE + 'p/' + p.id + '/">Ver ficha del producto ›</a>' : '') + '</div></article>';
+      (enlace && !p.dinamico ? '<a class="volver" href="' + BASE + 'p/' + p.id + '/">Ver ficha del producto ›</a>' : '') + '</div></article>';
   }
 
   // ---------- Catálogo ----------
   var cont = $('#fichas');
-  if (cont) {
-    var solo = document.body.getAttribute('data-producto');
-    cont.innerHTML = C.PRODUCTOS.filter(function (p) { return !solo || p.id === solo; }).map(function (p) { return fichaHTML(p, !solo); }).join('');
+  var solo = document.body.getAttribute('data-producto');
+  var catalogo = C.PRODUCTOS.slice();
+  function pintarCatalogo() {
+    if (!cont) return;
+    var lista = catalogo.filter(function (p) { return !solo || p.id === solo; });
+    cont.innerHTML = lista.length ? lista.map(function (p) { return fichaHTML(p, !solo); }).join('') : '<p style="text-align:center;color:var(--gris)">Producto no disponible.</p>';
   }
+  function imgRel(p, campo) {
+    var f = String(p.imagen || '');
+    if (/^https?:\/\//.test(f)) { var i = f.indexOf('/img/'); if (i >= 0) f = f.slice(i + 1); else return f; }
+    if (!f) { var st = C.PRODUCTOS.filter(function (x) { return x.id === p.id; })[0]; f = st ? st[campo] : 'img/logo.jpg'; }
+    if (campo === 'miniatura') f = f.replace(/\.jpg$/, '-sm.jpg');
+    return f;
+  }
+  // Productos en vivo desde la hoja PRODUCTOS (acción pública «catalogo»); si la API tarda o falla, queda el catálogo estático.
+  function cargarCatalogo() {
+    if (!C.API_URL || !window.fetch) return;
+    var ctrl = window.AbortController ? new AbortController() : null, t = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
+    fetch(C.API_URL + (C.API_URL.indexOf('?') < 0 ? '?' : '&') + 'accion=catalogo', ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        clearTimeout(t);
+        if (!j || !j.ok || !j.productos) return;
+        catalogo = j.productos.map(function (p) {
+          var st = C.PRODUCTOS.filter(function (x) { return x.id === p.id; })[0] || {};
+          return { id: p.id, nombre: p.nombre, precio: p.precio, descripcion: p.descripcion || st.descripcion || 'Bordado personalizado en Yopal.',
+            imagen: imgRel(p, 'imagen'), miniatura: imgRel(p, 'miniatura'), dinamico: !st.id };
+        });
+        try { localStorage.setItem('bm_catalogo', JSON.stringify(catalogo)); } catch (e) {}
+        pintarCatalogo();
+        if (solo && !catalogo.some(function (p) { return p.id === solo; })) document.title = 'Producto no disponible | ' + C.NEGOCIO;
+      }).catch(function () { clearTimeout(t); });
+  }
+  try { var guardadoCat = JSON.parse(localStorage.getItem('bm_catalogo') || 'null'); if (guardadoCat && guardadoCat.length) catalogo = guardadoCat; } catch (e) {}
+  pintarCatalogo();
+  cargarCatalogo();
   var bc = $('#btn-compartir-sitio'); if (bc) bc.onclick = function () { compartir(null); };
   var bw = $('#btn-wa-general'); if (bw) bw.href = 'https://wa.me/' + C.WHATSAPP + '?text=' + encodeURIComponent('Hola, ' + C.NEGOCIO + '. Quiero información sobre sus ponchos bordados.');
 

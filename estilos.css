@@ -71,3 +71,14 @@ input.campo:focus,textarea.campo:focus{outline:none;border-color:var(--vino)}
 .cargando{text-align:center;color:var(--gris);padding:30px 0}
 .aviso{background:#fff8e1;border:1px solid #f0dc9b;border-radius:12px;padding:12px;font-size:14.5px;margin:12px 0}
 .volver{display:inline-block;margin:14px 0 0;font-size:15px}
+
+/* Crédito enlaweb.click */
+.pie-bm .credito-enlaweb{margin-top:14px}
+.pie-bm .credito-enlaweb hr{border:0;border-top:1px solid rgba(0,0,0,.12);margin:0 auto 14px;max-width:90%}
+.credito-enlaweb a{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-size:14px;white-space:nowrap;background:transparent}
+.credito-enlaweb img{width:26px;height:26px;max-width:26px;display:block;object-fit:contain}
+.credito-enlaweb .credito-texto{color:#555}
+.credito-enlaweb strong{font-size:16px}
+.credito-enlaweb .marca{color:#111}
+.credito-enlaweb .dominio{color:#E5C527}
+a.acceso{display:inline-block}
