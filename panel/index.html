@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🔒 Panel Privado · Bordados Muete</title>
+<!-- OG_PANEL -->
+<link rel="canonical" href="https://enlaweb-previews.github.io/bordados-muete/panel/">
+<meta name="description" content="Panel privado de Bordados Muete. Uso interno con PIN: registro de ventas, cuentas por fecha, CRM y productos.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bordados Muete">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="🔒 Panel Privado · Bordados Muete">
+<meta property="og:description" content="Panel privado de Bordados Muete. Uso interno con PIN: registro de ventas, cuentas por fecha, CRM y productos.">
+<meta property="og:url" content="https://enlaweb-previews.github.io/bordados-muete/panel/">
+<meta property="og:image" content="https://enlaweb-previews.github.io/bordados-muete/img/og-panel.png?v=20261228">
+<meta property="og:image:secure_url" content="https://enlaweb-previews.github.io/bordados-muete/img/og-panel.png?v=20261228">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Panel Privado · Bordados Muete · Acceso con PIN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="🔒 Panel Privado · Bordados Muete">
+<meta name="twitter:description" content="Panel privado de Bordados Muete. Uso interno con PIN: registro de ventas, cuentas por fecha, CRM y productos.">
+<meta name="twitter:image" content="https://enlaweb-previews.github.io/bordados-muete/img/og-panel.png?v=20261228">
+<!-- /OG_PANEL -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3b0d14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Muete Ventas">
+<link rel="icon" href="../img/icono.png">
+<link rel="apple-touch-icon" href="../img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css?v=20261228">
+</head>
+<body>
+<section id="pin">
+  <img class="logo" src="../img/logo.jpg" alt="Bordados Muete">
+  <h1>Panel privado</h1>
+  <p>Ventas, cuentas, clientes y productos</p>
+  <div class="puntos" id="puntos"><i></i><i></i><i></i><i></i></div>
+  <div class="pin-error" id="pin-error" role="alert"></div>
+  <div class="teclado" id="teclado" aria-label="Teclado del PIN"></div>
+  <p class="pista">Demo: PIN 0000</p>
+  <div class="credito-enlaweb oscuro"><a href="https://enlaweb.click" target="_blank" rel="noopener"><span class="credito-texto">Desarrollo web por</span><img src="https://enlaweb.click/logo-dotc.png" alt="enlaweb.click" width="26" height="26"><strong><span class="marca">enlaweb</span><span class="dominio">.click</span></strong></a></div>
+</section>
+
+<main id="app" hidden>
+  <header class="top">
+    <img src="../img/logo.jpg" alt="">
+    <div class="t"><b id="top-titulo">Ventas</b><small id="top-sub">Bordados Muete · Panel privado</small></div>
+    <span class="demo">EJEMPLO</span>
+    <button class="salir" id="salir" type="button">Salir</button>
+  </header>
+  <div id="estado-cache" class="estado-cache" hidden></div>
+  <div id="vista" class="vista"></div>
+  <footer class="pie">
+    <hr>
+    <div class="credito-enlaweb"><a href="https://enlaweb.click" target="_blank" rel="noopener"><span class="credito-texto">Desarrollo web por</span><img src="https://enlaweb.click/logo-dotc.png" alt="enlaweb.click" width="26" height="26"><strong><span class="marca">enlaweb</span><span class="dominio">.click</span></strong></a></div>
+  </footer>
+</main>
+
+<nav class="tabs" id="tabs" hidden aria-label="Secciones del panel">
+  <button type="button" data-tab="ventas" class="on"><span aria-hidden="true">🧾</span>Ventas</button>
+  <button type="button" data-tab="cuentas"><span aria-hidden="true">📊</span>Cuentas</button>
+  <button type="button" data-tab="crm"><span aria-hidden="true">👥</span>CRM</button>
+  <button type="button" data-tab="productos"><span aria-hidden="true">🧵</span>Productos</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+<script src="../config.js?v=20261228"></script>
+<script src="panel.js?v=20261228"></script>
+</body>
+</html>
